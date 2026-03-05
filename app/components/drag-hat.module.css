@@ -1,0 +1,60 @@
+.hat {
+  font-size: 2.2rem;
+  line-height: 1;
+  cursor: grab;
+  user-select: none;
+  display: inline-block;
+  transition: transform 0.15s var(--ease-bounce-out), filter 0.15s;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.18));
+  touch-action: none;
+}
+
+.hat:hover {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+.hat.dragging {
+  cursor: grabbing;
+  transform: scale(1.25) rotate(15deg);
+  filter: drop-shadow(0 8px 18px rgba(0,0,0,0.28));
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.dropZone {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+  pointer-events: none;
+  transition: box-shadow 0.2s, background 0.2s;
+}
+
+.dropZone.active {
+  box-shadow: 0 0 0 4px var(--color-accent-8), 0 0 28px var(--color-accent-6);
+  background: var(--color-accent-2);
+}
+
+.ghost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  font-size: 2.2rem;
+  transition: transform 0.05s;
+  will-change: transform;
+}
+
+.hintText {
+  font-size: 0.65rem;
+  color: var(--color-neutral-9);
+  text-align: center;
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+  animation: hint-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.3; }
+}
